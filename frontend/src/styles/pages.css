@@ -1,0 +1,303 @@
+/* Leaderboard & Profile Page Styles (TaskPlanet-inspired) */
+
+.page-section-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Leaderboard Podium */
+.podium-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr 1fr;
+  gap: 10px;
+  align-items: end;
+  margin-bottom: 18px;
+}
+
+.podium-card {
+  padding: 16px 10px;
+  border-radius: var(--radius-lg);
+  text-align: center;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.podium-card.podium-1 {
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  border-color: #fcd34d;
+  padding-top: 22px;
+  padding-bottom: 20px;
+}
+
+.podium-card.podium-2 {
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+  border-color: #cbd5e1;
+}
+
+.podium-card.podium-3 {
+  background: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%);
+  border-color: #fdba74;
+}
+
+[data-theme='dark'] .podium-card.podium-1,
+[data-theme='dark'] .podium-card.podium-2,
+[data-theme='dark'] .podium-card.podium-3 {
+  background: var(--bg-card);
+}
+
+.podium-rank-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.podium-1 .podium-rank-badge {
+  background: #f59e0b;
+}
+
+.podium-2 .podium-rank-badge {
+  background: #64748b;
+}
+
+.podium-3 .podium-rank-badge {
+  background: #ea580c;
+}
+
+.podium-name {
+  font-weight: 700;
+  font-size: 0.88rem;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.podium-pts {
+  font-weight: 800;
+  font-size: 0.88rem;
+  color: #059669;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.podium-prize {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* Leaderboard Table */
+.lb-table-card {
+  overflow: hidden;
+}
+
+.lb-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.lb-row:last-child {
+  border-bottom: none;
+}
+
+.lb-rank {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lb-user {
+  flex: 1;
+  min-width: 0;
+}
+
+.lb-user-name {
+  font-weight: 700;
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lb-user-sub {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.lb-score {
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: #059669;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+/* Profile Card (Matches TaskPlanet "My Profile" screenshot!) */
+.profile-hero-card {
+  padding: 26px 20px 20px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.profile-hero-name {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-top: 12px;
+}
+
+.profile-hero-handle {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.profile-hero-bio {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  max-width: 420px;
+  margin: 0 auto 14px;
+}
+
+.profile-tier-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.profile-completion-bar {
+  margin: 14px 0 18px;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+}
+
+.profile-completion-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text-secondary);
+}
+
+.profile-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.profile-stat-item strong {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.profile-stat-item span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.profile-info-list {
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.profile-info-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.profile-info-row:last-child {
+  border-bottom: none;
+}
+
+.profile-info-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.profile-info-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-info-text label {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.profile-info-text span {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profile-edit-form {
+  text-align: left;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  margin-top: 12px;
+}
+
+.profile-edit-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+@media (max-width: 480px) {
+  .profile-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}

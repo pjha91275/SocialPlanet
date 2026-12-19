@@ -1,0 +1,94 @@
+/* TaskPlanet Design Tokens — Light (default) & Dark Theme */
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Brand Colors matching TaskPlanet App Screenshots */
+  --primary: #1a6bff;
+  --primary-hover: #0e56e0;
+  --primary-dark: #1d4ed8;
+  --primary-soft: #eef4ff;
+  --purple: #5b3df5;
+  --purple-soft: #f2eeff;
+  --purple-text: #6d28d9;
+  --pink: #ec4899;
+  --pink-soft: #fce7f3;
+  --pink-text: #be185d;
+  --gold: #f59e0b;
+  --gold-soft: #fff8e1;
+  --gold-border: #fde68a;
+  --gold-text: #b45309;
+  --green: #16a34a;
+  --green-pill: #18b46b;
+  --green-soft: #ecfdf5;
+  --danger: #ef4444;
+  --danger-soft: #fef2f2;
+
+  /* Surfaces & Text */
+  --bg-page: #f3f6fb;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-input: #f1f3f8;
+  --bg-elevated: #ffffff;
+  --bg-nav-bottom: #2563eb;
+
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --text-subtle: #9ca3af;
+  --text-on-primary: #ffffff;
+
+  /* Borders & Shadows */
+  --border: #e5e9f2;
+  --border-strong: #d1d9e6;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 6px 20px rgba(30, 64, 175, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14);
+  --shadow-fab: 0 8px 24px rgba(26, 107, 255, 0.38);
+
+  /* Radii */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Sizing */
+  --header-height: 64px;
+  --bottom-nav-height: 68px;
+  --max-layout-width: 1240px;
+}
+
+/* Dark Theme */
+[data-theme='dark'] {
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --primary-soft: rgba(59, 130, 246, 0.16);
+  --purple-soft: rgba(124, 58, 237, 0.18);
+  --purple-text: #c4b5fd;
+  --pink-soft: rgba(236, 72, 153, 0.18);
+  --pink-text: #f9a8d4;
+  --gold-soft: rgba(245, 158, 11, 0.14);
+  --gold-border: rgba(245, 158, 11, 0.35);
+  --gold-text: #fbbf24;
+  --green-soft: rgba(22, 163, 74, 0.16);
+  --danger-soft: rgba(239, 68, 68, 0.16);
+
+  --bg-page: #0b1120;
+  --bg-card: #131c31;
+  --bg-subtle: #1c2740;
+  --bg-input: #1b253b;
+  --bg-elevated: #172138;
+  --bg-nav-bottom: #1d4ed8;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-subtle: #64748b;
+
+  --border: #23304c;
+  --border-strong: #324366;
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.55);
+}
