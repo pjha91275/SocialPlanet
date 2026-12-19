@@ -4,7 +4,7 @@ import { Trophy, Users, TrendingUp } from 'lucide-react';
 import { userAPI } from '../services/api';
 import Avatar from './Avatar';
 
-export default function RightSidebar() {
+export default function RightSidebar({ refreshKey = 0 }) {
   const [topUsers, setTopUsers] = useState([]);
   const [stats, setStats] = useState({ totalUsers: 0, totalPosts: 0 });
 
@@ -23,7 +23,7 @@ export default function RightSidebar() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [refreshKey]);
 
   return (
     <aside className="right-sidebar">

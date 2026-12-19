@@ -120,6 +120,7 @@ export default function ProfilePage() {
   };
 
   const handleDeletePost = async (postId) => {
+    if (!window.confirm('Are you sure you want to delete this post?')) return;
     await postAPI.deletePost(postId);
     setPosts((curr) => curr.filter((p) => p._id !== postId));
     showToast('Post deleted.', 'info');
@@ -243,8 +244,9 @@ export default function ProfilePage() {
             {editing && (
               <form className="profile-edit-form" onSubmit={handleSaveProfile}>
                 <div className="form-group">
-                  <label className="form-label">Display Name</label>
+                  <label htmlFor="profile-name" className="form-label">Display Name</label>
                   <input
+                    id="profile-name"
                     className="form-input no-icon"
                     value={form.name}
                     onChange={(e) => setForm((prev) => ({ ...prev, name: e.target.value }))}
@@ -252,8 +254,9 @@ export default function ProfilePage() {
                   />
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Bio</label>
+                  <label htmlFor="profile-bio" className="form-label">Bio</label>
                   <input
+                    id="profile-bio"
                     className="form-input no-icon"
                     placeholder="Tell the community about yourself..."
                     maxLength={200}
@@ -262,8 +265,9 @@ export default function ProfilePage() {
                   />
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Country</label>
+                  <label htmlFor="profile-country" className="form-label">Country</label>
                   <input
+                    id="profile-country"
                     className="form-input no-icon"
                     placeholder="India"
                     value={form.country}

@@ -46,11 +46,15 @@ const maybeAwardComboReward = async (user, post) => {
   const hasCommented = post.comments.some((c) => c.user.toString() === uid);
 
   if (hasLiked && hasCommented) {
+    const prevTier = user.tier;
     user.points += 5;
     user.rewardStats.interactionsToday += 1;
     user.rewardStats.rewardedPostIds.push(post._id);
     user.syncTier();
     await user.save();
+    if (user.tier !== prevTier) {
+      await Post.updateMany({ author: user._id }, { $set: { authorTier: user.tier } });
+    }
     return 5;
   }
 
@@ -251,9 +255,16 @@ const createPost = async (req, res, next) => {
       user.points += 100;
       rewardEarned = 100;
     }
+    const prevTier = user.tier;
     user.rewardStats.postsToday += 1;
     user.syncTier();
     await user.save();
+
+    // Keep authorTier consistent on older posts when user levels up
+    if (user.tier !== prevTier) {
+      await Post.updateMany({ author: user._id }, { $set: { authorTier: user.tier } });
+      post.authorTier = user.tier;
+    }
 
     return res.status(201).json({
       success: true,

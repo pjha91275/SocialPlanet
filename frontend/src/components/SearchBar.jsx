@@ -16,6 +16,8 @@ export default function SearchBar({ value, onChange, onSubmit, onClear }) {
     <form className="social-search-row" onSubmit={handleSubmit}>
       <div className="search-input-wrap">
         <input
+          id="social-search-input"
+          name="search"
           type="text"
           className="search-input"
           placeholder="Search promotions, users, posts..."

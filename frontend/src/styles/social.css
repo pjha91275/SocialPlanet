@@ -488,6 +488,20 @@
   transform: translateY(-1px);
 }
 
+@media (max-width: 480px) {
+  .create-tool-actions .tool-icon-btn {
+    padding: 6px 8px;
+    font-size: 0.76rem;
+  }
+  .create-tool-actions .tool-icon-btn span {
+    display: none;
+  }
+  .post-submit-btn {
+    padding: 7px 14px;
+    font-size: 0.82rem;
+  }
+}
+
 .create-error-text {
   font-size: 0.8rem;
   color: var(--danger);
@@ -507,6 +521,13 @@
 
 .feed-tabs-scroll::-webkit-scrollbar {
   display: none;
+}
+
+@media (min-width: 960px) {
+  .feed-tabs-scroll {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
 }
 
 .feed-tab-pill {

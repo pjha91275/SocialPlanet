@@ -90,7 +90,7 @@ export default function LeaderboardPage() {
                     </span>
                     <div className="podium-pts">{member.points} ★</div>
                     <div className="podium-prize">
-                      {member.postsCount} posts • {member.totalLikes} likes
+                      {member.postsCount} {member.postsCount === 1 ? 'post' : 'posts'} • {member.totalLikes} {member.totalLikes === 1 ? 'like' : 'likes'}
                     </div>
                   </div>
                 ))}
@@ -116,7 +116,7 @@ export default function LeaderboardPage() {
                           </span>
                         </div>
                         <div className="lb-user-sub">
-                          @{member.username} • {member.postsCount} posts • {member.followersCount} followers
+                          @{member.username} • {member.postsCount} {member.postsCount === 1 ? 'post' : 'posts'} • {member.followersCount} {member.followersCount === 1 ? 'follower' : 'followers'}
                         </div>
                       </div>
                       <div className="lb-score">{member.points} ★</div>

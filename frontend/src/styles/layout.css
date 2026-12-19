@@ -315,13 +315,47 @@
   transform: scale(0.96);
 }
 
-/* Hide wallet pill on very narrow screens to avoid crowding */
+/* Responsive polish for narrow mobile screens (<= 480px) */
 @media (max-width: 480px) {
-  .stat-pill-wallet {
-    display: none;
+  .top-header-inner {
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .header-left {
+    gap: 7px;
+    min-width: 0;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    font-size: 0.82rem;
+    border-radius: 9px;
   }
   .header-title {
-    font-size: 1.18rem;
+    font-size: 1.02rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .header-right {
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .header-right .btn-sm {
+    padding: 5px 10px;
+    font-size: 0.76rem;
+    gap: 4px;
+  }
+  .theme-toggle-btn {
+    width: 32px;
+    height: 32px;
+  }
+  .stat-pill {
+    padding: 4px 8px;
+    font-size: 0.78rem;
+  }
+  .stat-pill-wallet {
+    display: none;
   }
 }
 

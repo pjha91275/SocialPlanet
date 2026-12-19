@@ -42,7 +42,10 @@ export default function CommentsSection({
           size={32}
         />
         <input
+          id={`comment-input-${post._id}`}
+          name="commentText"
           type="text"
+          aria-label="Write a comment"
           className="comment-input"
           placeholder={
             isAuthenticated ? 'Write a comment...' : 'Log in to add a comment...'

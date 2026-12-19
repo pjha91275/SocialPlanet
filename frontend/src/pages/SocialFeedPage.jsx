@@ -39,6 +39,7 @@ export default function SocialFeedPage() {
 
   const [likersPost, setLikersPost] = useState(null);
   const [lightboxSrc, setLightboxSrc] = useState('');
+  const [sidebarRefreshKey, setSidebarRefreshKey] = useState(0);
 
   const fetchPosts = useCallback(
     async ({ page = 1, append = false, filter = activeTab, search = activeSearch } = {}) => {
@@ -80,8 +81,14 @@ export default function SocialFeedPage() {
   };
 
   const handlePostCreated = (newPost) => {
-    setPosts((prev) => [newPost, ...prev]);
+    setPosts((prev) => [
+      newPost,
+      ...prev.map((p) =>
+        p.author === newPost.author ? { ...p, authorTier: newPost.authorTier } : p
+      ),
+    ]);
     setPagination((prev) => ({ ...prev, total: prev.total + 1 }));
+    setSidebarRefreshKey((k) => k + 1);
   };
 
   /**
@@ -169,10 +176,12 @@ export default function SocialFeedPage() {
   };
 
   const handleDeletePost = async (postId) => {
+    if (!window.confirm('Are you sure you want to delete this post?')) return;
     try {
       await postAPI.deletePost(postId);
       setPosts((curr) => curr.filter((p) => p._id !== postId));
       setPagination((prev) => ({ ...prev, total: Math.max(0, prev.total - 1) }));
+      setSidebarRefreshKey((k) => k + 1);
       showToast('Post deleted.', 'info', 2200);
     } catch (err) {
       showToast(err.friendlyMessage || 'Failed to delete post.', 'error');
@@ -341,7 +350,7 @@ export default function SocialFeedPage() {
           )}
         </main>
 
-        <RightSidebar />
+        <RightSidebar refreshKey={sidebarRefreshKey} />
       </div>
 
       {/* Floating Action Button matching TaskPlanet's blue + button */}

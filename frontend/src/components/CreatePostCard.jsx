@@ -157,8 +157,11 @@ export default function CreatePostCard({ textareaRef, onPostCreated }) {
       </div>
 
       <textarea
+        id="create-post-textarea"
+        name="postText"
         ref={textareaRef}
         className="create-post-textarea"
+        aria-label="Write your post"
         placeholder="What's on your mind?"
         value={text}
         maxLength={2000}
@@ -178,7 +181,10 @@ export default function CreatePostCard({ textareaRef, onPostCreated }) {
         <div className="image-url-bar">
           <Link2 size={16} color="var(--primary)" />
           <input
+            id="create-post-image-url"
+            name="imageUrl"
             type="url"
+            aria-label="Image URL"
             placeholder="Paste image URL (https://...)"
             value={imageUrlInput}
             onChange={(e) => setImageUrlInput(e.target.value)}
